@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff1f4">
+  <title>For my Buggu ji ♡</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #593849;
+      --pink: #f27b9b;
+      --deep-pink: #df5e83;
+      --cream: #fffaf7;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 18%, #ffe1ea 0, transparent 30%),
+        radial-gradient(ellipse at 88% 82%, #ffe9d9 0, transparent 32%),
+        linear-gradient(135deg, #fff5f5, #fffaf4 55%, #fff0f4);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    }
+
+    .sparkles, .sparkles::before, .sparkles::after {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      content: "";
+      background-image:
+        radial-gradient(circle, #f3a5b8 1.5px, transparent 2px),
+        radial-gradient(circle, #f6c99c 1px, transparent 2px),
+        radial-gradient(circle, #e99bb1 1px, transparent 2px);
+      background-size: 137px 149px, 193px 181px, 241px 227px;
+      background-position: 12px 24px, 71px 93px, 151px 43px;
+      opacity: .48;
+      animation: twinkle 5s ease-in-out infinite alternate;
+    }
+
+    .sparkles::before {
+      opacity: .4;
+      background-position: 52px 118px, 139px 37px, 19px 167px;
+      animation-delay: -2s;
+    }
+
+    .sparkles::after {
+      opacity: .3;
+      background-position: 99px 63px, 21px 141px, 189px 109px;
+      animation-delay: -3.5s;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 530px);
+      padding: clamp(30px, 7vw, 54px) clamp(22px, 7vw, 56px) 38px;
+      overflow: hidden;
+      text-align: center;
+      background: rgb(255 255 255 / 84%);
+      border: 1px solid rgb(255 255 255 / 90%);
+      border-radius: 32px;
+      box-shadow: 0 24px 70px rgb(172 103 124 / 16%), 0 4px 14px rgb(172 103 124 / 8%);
+      backdrop-filter: blur(12px);
+      animation: arrive .8s cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    .card::before {
+      position: absolute;
+      top: -75px;
+      left: 50%;
+      width: 250px;
+      height: 150px;
+      content: "";
+      background: #ffe5ec;
+      border-radius: 50%;
+      filter: blur(35px);
+      transform: translateX(-50%);
+      opacity: .8;
+      z-index: -1;
+    }
+
+    .eyebrow {
+      margin: 0 0 16px;
+      color: #b9758b;
+      font-size: .73rem;
+      font-weight: 800;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .bear {
+      display: inline-grid;
+      width: 104px;
+      height: 104px;
+      margin-bottom: 15px;
+      place-items: center;
+      background: #fff0db;
+      border: 5px solid white;
+      border-radius: 50%;
+      box-shadow: 0 8px 25px rgb(193 139 105 / 18%);
+      font-size: 3.5rem;
+      animation: cuddle 2.8s ease-in-out infinite;
+    }
+
+    h1 {
+      margin: 0;
+      color: #563747;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.35rem, 9vw, 3.45rem);
+      font-weight: 700;
+      letter-spacing: -.055em;
+      line-height: 1.06;
+    }
+
+    h1 span {
+      display: block;
+      margin-top: 6px;
+      color: var(--deep-pink);
+      font-size: .82em;
+      font-style: italic;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 145px;
+      margin: 24px auto 20px;
+      color: #ed91a9;
+      font-size: 1rem;
+    }
+
+    .divider::before, .divider::after {
+      height: 1px;
+      flex: 1;
+      content: "";
+      background: #f2c5d0;
+    }
+
+    .message {
+      max-width: 370px;
+      margin: 0 auto;
+      color: #765d69;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .love-note {
+      margin: 18px 0 26px;
+      color: #d85e83;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.2rem;
+      font-style: italic;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    button {
+      min-height: 48px;
+      padding: 12px 20px;
+      border: 0;
+      border-radius: 999px;
+      font: inherit;
+      font-size: .91rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    button:hover { transform: translateY(-3px); }
+    button:active { transform: translateY(0) scale(.97); }
+    button:focus-visible { outline: 3px solid #bd6682; outline-offset: 4px; }
+
+    .forgive {
+      color: white;
+      background: linear-gradient(135deg, #f28aa5, #e76d91);
+      box-shadow: 0 8px 18px rgb(231 109 145 / 28%);
+    }
+
+    .forgive:hover { box-shadow: 0 12px 24px rgb(231 109 145 / 36%); }
+
+    .hug {
+      color: #a45b72;
+      background: #fff0f3;
+      border: 1px solid #f6d5de;
+    }
+
+    .reply {
+      min-height: 1.5em;
+      margin: 17px 0 0;
+      color: #bd5f7c;
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .signature {
+      margin: 23px 0 0;
+      color: #a78b96;
+      font-size: .82rem;
+    }
+
+    .floating-heart {
+      position: fixed;
+      bottom: -40px;
+      z-index: 2;
+      color: #ec8ba5;
+      pointer-events: none;
+      animation: float-up var(--duration, 4s) ease-in forwards;
+    }
+
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(20px) scale(.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes cuddle {
+      0%, 100% { transform: rotate(-4deg) translateY(0); }
+      50% { transform: rotate(4deg) translateY(-5px); }
+    }
+
+    @keyframes twinkle {
+      from { opacity: .22; }
+      to { opacity: .6; }
+    }
+
+    @keyframes float-up {
+      to { opacity: 0; transform: translate3d(var(--drift, 0), -110vh, 0) rotate(25deg); }
+    }
+
+    @media (max-width: 420px) {
+      .card { border-radius: 26px; }
+      .message { font-size: .96rem; }
+      .buttons { flex-direction: column; }
+      .buttons button { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sparkles" aria-hidden="true"></div>
+  <main class="card">
+    <p class="eyebrow">A tiny note for my favorite person</p>
+    <div class="bear" aria-hidden="true">🧸</div>
+    <h1>I'm sorry,<span>Buggu ji ♡</span></h1>
+    <div class="divider" aria-hidden="true">♥</div>
+    <p class="message">
+      I may have made a little oopsie, but one thing will always be true:
+      you make my world softer, brighter, and so much happier. I’m really sorry,
+      my love. Can I make it up to you with extra cuddles?
+    </p>
+    <p class="love-note">I love you more than all the stars and all the snacks. ✨</p>
+    <div class="buttons">
+      <button class="forgive" id="forgive" type="button">Okay, I forgive you 💗</button>
+      <button class="hug" id="hug" type="button">Send me a hug 🫂</button>
+    </div>
+    <p class="reply" id="reply" aria-live="polite"></p>
+    <p class="signature">Forever your biggest fan ♡</p>
+  </main>
+  <script>
+    const reply = document.querySelector("#reply");
+
+    function floatHearts(amount) {
+      const symbols = ["♡", "♥", "💕", "✨"];
+      for (let i = 0; i < amount; i += 1) {
+        const heart = document.createElement("span");
+        heart.className = "floating-heart";
+        heart.setAttribute("aria-hidden", "true");
+        heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        heart.style.left = `${Math.random() * 100}vw`;
+        heart.style.fontSize = `${16 + Math.random() * 22}px`;
+        heart.style.setProperty("--duration", `${3 + Math.random() * 2}s`);
+        heart.style.setProperty("--drift", `${Math.random() * 100 - 50}px`);
+        document.body.appendChild(heart);
+        heart.addEventListener("animationend", () => heart.remove(), { once: true });
+      }
+    }
+
+    document.querySelector("#forgive").addEventListener("click", () => {
+      reply.textContent = "Yay! You just made my whole heart do a happy dance 💞";
+      floatHearts(24);
+    });
+
+    document.querySelector("#hug").addEventListener("click", () => {
+      reply.textContent = "Sending the biggest, squishiest virtual hug your way! 🫂";
+      floatHearts(14);
+    });
+  </script>
+</body>
+</html>
